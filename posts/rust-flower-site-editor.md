@@ -17,10 +17,10 @@ Choose **Open preview** to check the page, then **Launch** when you're ready. Pr
 
 ## What moved behind the editor
 
-We rewrote xmitd, the daemon that serves your sites, from Go to Rust. We also moved its catalog from etcd to [Flower](https://github.com/ipsomachina/flower), with a replica on each of our three edge servers. Sites, uploads, and launches now have their own typed collections. An upload points to a bundle of files in Garage, our object store. A launch records which upload you chose. Relaunching yesterday's page reuses its original bundle, photos and all.
+We rewrote xmitd, the daemon that serves your sites, from Go to Rust and moved its catalog from etcd to [Flower](https://github.com/ipsomachina/flower). Sites, uploads, and launches each have their own typed collection. The files themselves stay in Garage, our object store. Relaunching yesterday's page tells xmitd to serve its saved bundle again, photos and all.
 
-That split shows up in the editor. Clicking a folder fetches its directory listing. Clicking `index.html` fetches the text of that file from the selected upload. FastDNS, our DNS service, moved its records from object storage into Flower too. We tested it by writing a record through one server, reading it over both HTTP and DNS on all three, then deleting it through another.
+The editor fetches just what you open. Clicking a folder loads its directory listing. Opening `index.html` loads that file from the upload you're browsing.
 
-Before switching traffic, we ran the same requests through the Go and Rust gateways. Across 593 HTTP checks, the status codes, redirects, and successful response bodies matched. At cutover, all 30,543 persistent etcd records matched their copies in Flower byte for byte. We then converted the catalog to typed collections while writes continued. We also stopped the Flower leader, committed a write through the two remaining servers, and verified that the returning server caught up.
+We also moved the records for our dynamic DNS service, [Let It Be Known](https://libk.org/), from object storage into Flower.
 
-The browser, Oncle Bob, and the xmit CLI all publish to the same sites. You can keep deploying from CI and still open the editor when you spot a typo. [Choose a publishing method](https://xmit.co/docs)
+The browser, [Oncle Bob](https://onclebob.com/), and the xmit CLI all publish to the same sites. You can keep deploying from CI and still open the editor when you spot a typo. [Choose a publishing method](https://xmit.co/docs)
