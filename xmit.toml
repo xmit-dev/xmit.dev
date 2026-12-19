@@ -1,9 +1,9 @@
 [[headers]]
-on = "^/.well-known/"
+on = '^/\.well-known/'
 name = "access-control-allow-origin"
 value = "*"
 
 [[headers]]
-on = "^/.well-known/"
+on = '^/\.well-known/matrix/'
 name = "content-type"
 value = "application/json"

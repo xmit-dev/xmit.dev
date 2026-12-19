@@ -1,0 +1,4 @@
+Contact: mailto:contact@ipsomachina.com
+Expires: 2027-12-01T00:00:00Z
+Canonical: https://xmit.dev/.well-known/security.txt
+Canonical: https://madethis.site/.well-known/security.txt
