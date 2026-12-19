@@ -125,6 +125,22 @@
         border-bottom: 1px solid transparent;
       }
 
+      .sites li {
+        display: grid;
+        grid-template-columns: 9em 1fr;
+        padding: 0.35em 0;
+      }
+
+      .sites a {
+        justify-self: start;
+      }
+
+      @media (max-width: 35rem) {
+        .sites li {
+          grid-template-columns: 1fr;
+        }
+      }
+
       article {
         max-width: var(--measure);
         border: 1px solid var(--border);
