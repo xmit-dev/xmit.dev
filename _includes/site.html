@@ -1,0 +1,16 @@
+{% assign image = host | replace: ".", "-" %}
+<h3>
+  <a href="https://{{ host }}/">
+    <picture>
+      <source type="image/avif" srcset="/img/sites/{{ image }}.avif" />
+      <img
+        src="/img/sites/{{ image }}.jpg"
+        width="384"
+        height="384"
+        alt=""
+        loading="lazy"
+      />
+    </picture>
+    {{ name | default: host }}
+  </a>
+</h3>

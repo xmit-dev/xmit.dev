@@ -2,47 +2,150 @@
 layout: layout.html
 ---
 
-<main>
-  <h2>Published sites</h2>
+<main class="home">
+  <div class="sites-heading">
+    <h2>Published sites</h2>
+    <nav aria-label="On this page">
+      <a href="#guides">Guides</a>
+      <a href="#posts">Posts</a>
+      <a href="#resources">Resources</a>
+      <a href="#team">Team</a>
+    </nav>
+  </div>
   <ul class="sites">
     <li>
-      <a href="https://xmit.co/">xmit.co</a>
-      Publish a static site from your browser or terminal.
+      {% render "site.html", host: "xmit.co" %}
+      <p>
+        Publish a static site on your own domain or a free subdomain.
+        <a href="/posts/rust-flower-site-editor/">Edit in the browser</a>
+        or deploy from the <a href="https://xmit.co/docs?deploy=cli">CLI</a>.
+      </p>
+      <p>
+        Preview changes privately, roll back a launch and check
+        <a href="/posts/analytics/">traffic</a>. Configure
+        <a href="https://xmit.co/docs#config">redirects and headers</a>,
+        get form submissions by email and sign in with
+        <a href="/posts/indieauth/">IndieAuth</a>.
+      </p>
     </li>
     <li>
-      <a href="https://onclebob.com/">onclebob.com</a>
-      Publish a folder to xmit from your desktop.
+      {% render "site.html", host: "onclebob.com" %}
+      <p>
+        Open a folder or start a new site with plain HTML, Eleventy or Hugo.
+        Build and preview it offline on macOS, Windows or Linux.
+      </p>
+      <p>
+        Pick a domain and <a href="https://xmit.co/docs?deploy=onclebob">launch
+        from your desktop</a>. Oncle Bob uploads only the files that changed.
+      </p>
     </li>
     <li>
-      <a href="https://found.as/">found.as</a>
-      Make a contact page with a shareable QR code.
+      {% render "site.html", host: "found.as" %}
+      <p>
+        <a href="https://be.found.as/">Make a contact page</a> on your own
+        domain or at found.as. Print a business card with a QR code that
+        saves your contact details offline.
+      </p>
+      <p>
+        Create an email signature, publish Markdown or HTML, share a file,
+        or redirect a short address to your own site.
+      </p>
     </li>
     <li>
-      <a href="https://cc.me/">cc.me</a>
-      Share files, start a call, or create an email alias.
+      {% render "site.html", host: "cc.me" %}
+      <p>
+        Invite people to a <a href="https://cc.me/rooms">room</a> by link
+        or QR code to chat, share folders and make voice or video calls.
+        Create expiring
+        <a href="https://cc.me/hi">email aliases</a> or send an
+        <a href="https://cc.me/p">encrypted note</a> that vanishes after one read.
+      </p>
+      <p>
+        Forward <a href="https://cc.me/http#oauth">OAuth callbacks</a>,
+        collect <a href="https://cc.me/http#inbox">encrypted webhooks</a>
+        and limit concurrent jobs with
+        <a href="https://cc.me/lib">a distributed semaphore</a>.
+      </p>
+      <p>
+        Fetch <a href="https://cc.me/icon">favicons</a>, download
+        <a href="https://cc.me/fonts">Google Fonts</a>, capture
+        <a href="https://cc.me/shot">screenshots</a> or solve and verify
+        <a href="https://cc.me/pow">proof-of-work tokens</a>.
+      </p>
     </li>
     <li>
-      <a href="https://docs.srv.us/">srv.us</a>
-      Put a local web server online over SSH.
+      {% render "site.html", host: "docs.srv.us", name: "srv.us" %}
+      <p>
+        Give a local server a stable HTTPS address with <code>ssh -R</code>.
+        Tunnel several ports at once or use your
+        <a href="https://docs.srv.us/#github--gitlab-subdomains">GitHub or GitLab username</a>
+        as a subdomain.
+      </p>
+      <p>
+        <a href="https://docs.srv.us/#sharing-files">Share a file</a> or
+        command output with a link. Inspect
+        <a href="https://docs.srv.us/#h">request headers</a>,
+        <a href="https://docs.srv.us/#echo">echo a request body</a>
+        or embed a whole <a href="https://docs.srv.us/#d">page in a URL</a>.
+      </p>
+      <p>
+        Test how a client handles
+        <a href="https://docs.srv.us/#r">redirect loops</a> and
+        <a href="https://docs.srv.us/#tarpit">never-ending downloads</a>.
+      </p>
     </li>
     <li>
-      <a href="https://www.ident.me/">ident.me</a>
-      Check your public IPv4 and IPv6 addresses.
+      {% render "site.html", host: "www.ident.me", name: "ident.me" %}
+      <p>
+        Look up your public IPv4 and IPv6 addresses, hostname, ISP and ASN.
+        Map the city and coordinates estimated from your IP. With permission,
+        compare them with your device’s location.
+      </p>
+      <p>
+        See what your browser gives away. Check WebRTC addresses, HTTP
+        headers, user agent, language, time zone, screen and window sizes.
+      </p>
+      <p>
+        <a href="https://api.ident.me/">Query your IP</a> over HTTPS, DNS,
+        SSH, Telnet or STUN.
+      </p>
     </li>
     <li>
-      <a href="https://www.libk.org/">libk.org</a>
-      Point a hostname at a changing IP address.
+      {% render "site.html", host: "www.libk.org", name: "libk.org" %}
+      <p>
+        Claim a free dynamic DNS name. Point it at your current IP or
+        supply a list of IPv4 and IPv6 addresses.
+      </p>
+      <p>
+        Update your records in the browser or automate updates with
+        <code>curl</code>. Change the password or delete the name at any time.
+      </p>
     </li>
     <li>
-      <a href="https://1pw.me/">1pw.me</a>
-      Save and retrieve an encrypted note with one password.
+      {% render "site.html", host: "1pw.me" %}
+      <p>
+        One password locates and decrypts one page of text. Use it on
+        another device to read, edit or delete the page without an account.
+      </p>
+      <p>
+        Your browser encrypts up to 65,000 bytes before saving. There’s
+        no password reset.
+      </p>
     </li>
     <li>
-      <a href="https://0pw.me/">0pw.me</a>
-      Store digitally signed data without an account.
+      {% render "site.html", host: "0pw.me" %}
+      <p>
+        Store up to 64 KiB of data per signing key through a CBOR API.
+        Sign updates and deletions with your private key.
+      </p>
+      <p>
+        Anyone with the public key can read the data and verify its
+        signature. For privacy, encrypt it first, as
+        <a href="/posts/small-things/">1pw.me does</a>.
+      </p>
     </li>
   </ul>
-  <h2>Guides</h2>
+  <h2 id="guides">Guides</h2>
   <ul>
     {% for guide in collections.guide reversed %}
     <li>
@@ -50,7 +153,7 @@ layout: layout.html
     </li>
     {% endfor %}
   </ul>
-  <h2>Posts</h2>
+  <h2 id="posts">Posts</h2>
   <ul>
     {% for post in collections.post reversed %}
     <li>
@@ -60,13 +163,13 @@ layout: layout.html
     </li>
     {% endfor %}
   </ul>
-  <h2>Resources</h2>
+  <h2 id="resources">Resources</h2>
   <ul>
     <li><a href="https://xmit.instatus.com/">Status</a></li>
     <li><a href="https://trello.com/b/5mtTbTW4/xmit">Trello</a></li>
     <li><a href="https://matrix.to/#/%23xmit:xmit.dev">Matrix</a></li>
   </ul>
-  <h2>Team</h2>
+  <h2 id="team">Team</h2>
   <ul>
     <li><a href="https://pcarrier.com">Pierre Carrier</a></li>
     <li>Your name here? Contributions welcome!</li>
