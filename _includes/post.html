@@ -3,6 +3,9 @@ layout: layout.html
 ---
 
 <article>
-  <header>{{ page.date | dateDisplay }}</header>
+  <header>
+    {% if tags contains "guide" %}<a href="/#guides">← Guides</a> · {% endif %}
+    {{ page.date | dateDisplay }}
+  </header>
   {{ content }}
 </article>

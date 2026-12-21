@@ -16,22 +16,24 @@ layout: layout.html
     <li>
       {% render "site.html", host: "xmit.co" %}
       <p>
-        Publish a static site on your own domain or a free subdomain.
-        <a href="/posts/rust-flower-site-editor/">Edit in the browser</a>
-        or deploy from the <a href="https://xmit.co/docs?deploy=cli#publish">CLI</a>.
+        Publish a static site on <a href="/guides/custom-domain/">your own domain</a> or a free subdomain.
+        <a href="/guides/first-website/">Edit in the browser</a>,
+        <a href="/guides/publish-zip/">upload a ZIP</a> or deploy
+        from the <a href="https://xmit.co/docs?deploy=cli#publish">CLI</a>.
       </p>
       <p>
         Preview changes privately, roll back a launch and check
         <a href="/posts/analytics/">traffic</a>. Configure
         <a href="https://xmit.co/docs#config">redirects and headers</a>,
-        get form submissions by email and sign in with
+        <a href="/guides/contact-form/">get form submissions by email</a> and sign in with
         <a href="/posts/indieauth/">IndieAuth</a>.
       </p>
     </li>
     <li>
       {% render "site.html", host: "onclebob.com" %}
       <p>
-        Open a folder or start a new site with plain HTML, Eleventy or Hugo.
+        Open a folder or start a new site with plain HTML,
+        <a href="/guides/blog-with-oncle-bob/">Eleventy</a> or Hugo.
         Build and preview it offline on macOS, Windows or Linux.
       </p>
       <p>
@@ -148,7 +150,8 @@ layout: layout.html
   </ul>
   <h2 id="guides">Guides</h2>
   <ul>
-    {% for guide in collections.guide reversed %}
+    {% assign guides = collections.guide | sort: "data.order" %}
+    {% for guide in guides %}
     <li>
       <a href="{{ guide.url }}">{{ guide.data.title }}</a>
     </li>

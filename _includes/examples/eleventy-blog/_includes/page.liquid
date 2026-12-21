@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title | escape }}</title>
+    <style>
+      html {
+        color-scheme: light dark;
+        background: light-dark(#fffaf1, #111b30);
+        color: light-dark(#182944, #fff4e4);
+        font: 1.2rem/1.6 Georgia, serif;
+      }
+      body { max-width: 32em; margin: 10vh auto; padding: 0 1rem; }
+      h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; }
+      a { color: light-dark(#83471a, #ffcb89); text-underline-offset: .2em; }
+      nav, time { font: .85rem/1.6 system-ui, sans-serif; }
+      ol { padding: 0; list-style: none; margin-top: 2rem; }
+      li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem;
+           border-top: 1px solid #8797b755; padding: .8rem 0; }
+      time { display: block; opacity: .8; }
+    </style>
+  </head>
+  <body>
+    <main>
+      {% if page.url != "/" %}
+        <nav><a href="/">← All entries</a></nav>
+      {% endif %}
+      <h1>{{ title | escape }}</h1>
+      {% if page.url != "/" %}
+        <time>{{ page.date | date: "%Y-%m-%d", 0 }}</time>
+      {% endif %}
+      {{ content }}
+      {% if page.url == "/" %}
+        <ol>
+          {% for post in collections.post reversed %}
+            <li>
+              <time>{{ post.date | date: "%Y-%m-%d", 0 }}</time>
+              <a href="{{ post.url }}">{{ post.data.title | escape }}</a>
+            </li>
+          {% endfor %}
+        </ol>
+      {% endif %}
+    </main>
+  </body>
+</html>

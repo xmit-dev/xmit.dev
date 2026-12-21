@@ -1,107 +1,59 @@
 ---
-title: "Vite quick start"
-date: 2024-04-30
+title: Vite quick start
+date: 2026-12-21
+order: 6
+description: Build a Vite app, publish dist/ to a free address with the xmit CLI and make client-side routes work on refresh.
 ---
 
-In this article, we'll get a stock Vite app online through [xmit.co](https://xmit.co/) as quickly as possible.
+Let's get a [Vite](https://vite.dev/guide/) app online at a free address. You'll need a [current LTS version of Node.js](https://nodejs.org/en/download) with npm.
 
-If you'd like to go further (set up your own domain, an npm script, a GitHub repository, continuous delivery through GitHub Actions),
-please refer to our [end-to-end guide for Vite](/guides/end-to-end/).
+## Build the app
 
-## Prerequisites
+Already have a Vite project? Open a terminal in its root directory and skip the first two commands. For a new project we'll use React and TypeScript.
 
-- A working installation of Node and npm. One might appreciate dedicated managers like [fnm](https://github.com/Schniz/fnm); otherwise, to keep things simple:
-  
-    - On Mac, [install `brew`](https://brew.sh/) if you haven't already, then `brew install node`.
-
-    - On Linux, use your package manager.
-
-    - On Windows, download from [nodejs.org](https://nodejs.org/).
-
-- A code editor like [Visual Studio Code](https://code.visualstudio.com/).
-
-## Create the project
-
-In a terminal, let's run `npm create vite@latest`, choose `hello` as the project name, React as our framework, and TypeScript as our language.
-
-```
-$ npm create vite@latest
-Need to install the following packages:
-  create-vite@5.2.3
-Ok to proceed? (y)
-✔ Project name: … hello
-✔ Select a framework: › React
-✔ Select a variant: › TypeScript
-
-Scaffolding project in /Users/demo/hello...
-
-Done. Now run:
-
-  cd hello
-  npm install
-  npm run dev
+```sh
+npm create vite@latest hello -- --template react-ts --no-interactive
+cd hello
+npm install --save-dev @xmit.co/xmit
+npm run build
 ```
 
-## Prepare dependencies
+Look for `dist/index.html`. The [production build](https://vite.dev/guide/static-deploy.html) in `dist/` is all we'll upload.
 
-From the terminal, we get into the project, install dependencies, add one on `xmit`:
+## Pick an address
 
-```
-$ cd hello
-$ npm install
-…
-$ npm install @xmit.co/xmit --save-dev
-…
-```
+Open [Publish a site](https://xmit.co/admin/new?deploy=cli). Sign up or sign in with a passkey. If you don't have a team yet, give it a name and click **Create team**.
 
-## xmit setup
+Type a short name and pick an available suggestion ending in `.xmit.dev` or `.madethis.site`. Click **Create site** and choose **xmit CLI**. We'll use `stargazers.xmit.dev` below. Substitute the address you chose.
 
-Having logged into our account on [xmit.co](https://xmit.co/), we click `+ new team`; a team `#33: unnamed` appears.
+## Launch from your terminal
 
-We note the team number of 33 and `✎ rename` it to `demo team`.
+On your computer, run the following command and leave it waiting for input.
 
-We click `+ create` in the `API keys` section of our user, then `📋 copy` it after a `✎ rename` to `laptop`.
-
-To use it on our laptop, we run `npx xmit set-key`, paste the key then press `Enter`:
-
-```
-$ npx xmit set-key
-🔑 Enter your key (no echo):
-$
+```sh
+npx xmit set-key
 ```
 
-## SPA routing, JS and CSS caching
+Open [Personal API keys](https://xmit.co/admin/user#api-keys), name a key after your computer and click **Create key**. Copy the key, paste it at the prompt and press **Enter**. You won't see the characters as you paste. You only need to do this once on this computer.
 
-In `public`, we create `xmit.toml` with:
+Now upload the build. With **Launch on upload** enabled, this also makes it public.
 
+```sh
+npx xmit stargazers.xmit.dev dist/
 ```
+
+Open your address over HTTPS. If the CLI only printed a preview link, **Launch on upload** is off. Open your site in [Admin](https://xmit.co/admin), go to **Publishing history** → **Uploads**, preview the upload and click **Launch**.
+
+Change the `<title>` in your project's `index.html`. Run `npm run build` and the upload command again. Once the new version is live, reload the page and check the title in your browser tab.
+
+## If you use a client-side router
+
+If clicking a link to `/events` works but reloading that page gives you a 404, put this [SPA fallback](https://xmit.co/docs?configTab=spa#config) in `public/xmit.toml`.
+
+```toml
 fallback = "index.html"
-
-[[headers]]
-name = "cache-control"
-value = "public, max-age=31536000"
-on = "/assets/.*"
 ```
 
-## Deploy
+Rebuild, check that Vite copied the file to `dist/xmit.toml`, and upload again. Open `/events` directly. Your app now handles unmatched paths, including typos, so leave this out if you want xmit to serve a regular 404.
 
-As we're using a subdomain of `xmit.dev`, the first deploy command must specify which of your teams owns the site.
-
-We need to introduce `@33` after the desired hostname to specify team #33:
-
-```
-$ npm run build && npx xmit hello.xmit.dev@33
-2024/04/30 19:49:41 📦 Bundling /Users/pcarrier/src/hello/dist…
-2024/04/30 19:49:41 🎁 Bundled 5 files (150833 bytes)
-2024/04/30 19:49:41 🤔 Suggesting bundle…
-2024/04/30 19:49:42 🚶 Uploading bundle (325 bytes)…
-Upload progress: 325/325 (100%)
-🧘 Bundle upload complete, waiting for server…
-2024/04/30 19:49:43 🏃 Uploading 5 missing parts (48950 bytes)…
-Upload progress: 48950/48950 (100%)
-🧘 Upload complete, waiting for server…
-2024/04/30 19:49:45 🏁 Finalizing…
-2024/04/30 19:49:46 🚀 Launch #1 complete, visible at https://hello.xmit.dev
-```
-
-and [hello.xmit.dev](https://hello.xmit.dev) is live!
+You can [automate the build and upload with GitHub Actions](/guides/end-to-end/) or [add your own domain](/guides/custom-domain/).

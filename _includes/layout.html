@@ -9,7 +9,7 @@
     />
     <title>{{ title | default: "xmit dev team" }}</title>
     <link rel="alternate" type="application/json" href="/feed.json" />
-    <meta name="description" content="xmit dev team's blog" />
+    <meta name="description" content="{{ description | default: "xmit dev team's blog" | escape }}" />
     <style>
       :root {
         --bg: #0d1017;
@@ -208,6 +208,7 @@
       {% endif %}
 
       article {
+        overflow-wrap: anywhere;
         max-width: var(--measure);
         border: 1px solid var(--border);
         border-radius: 0.75em;
@@ -255,7 +256,7 @@
         margin: 1.2em 0;
         padding: 0.2em 1.1em;
         border-left: 3px solid var(--accent-dim);
-        color: var(--muted);
+        color: var(--text);
       }
 
       code {

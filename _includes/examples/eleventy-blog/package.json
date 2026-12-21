@@ -1,0 +1,14 @@
+{
+  "name": "eleventy-blog",
+  "private": true,
+  "scripts": {
+    "start": "bun run --bun eleventy --serve",
+    "build": "bun run --bun eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  },
+  "bob": {
+    "directory": "_site"
+  }
+}

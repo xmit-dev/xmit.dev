@@ -2,11 +2,13 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "deploy": "bun run build && xmit xmit.dev"
+    "deploy": "bun run build && xmit xmit.dev",
+    "deploy:pinehill": "bun run build && xmit pinehill.xmit.dev dist/examples/pine-hill/"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3",
     "@xmit.co/xmit": "0.3.5-3",
+    "fflate": "^0.8.4",
     "prettier": "^3"
   }
 }
