@@ -31,6 +31,7 @@ module.exports = function (cfg) {
       "style.css",
       "night.svg",
     ]);
+    archive("sky-log", ["index.html", "log.v1.js", "xmit.toml"]);
     archive("eleventy-blog", [
       "package.json",
       "index.md",

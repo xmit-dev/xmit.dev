@@ -2,6 +2,7 @@
 title: "Start a blog without touching the terminal"
 date: 2026-12-21
 order: 5
+section: Getting started
 description: Download an Eleventy starter, write Markdown posts, preview them on your computer and publish to xmit with Oncle Bob.
 ---
 
@@ -83,3 +84,5 @@ it from scratch, leaving out the old page.
 
 Keep a backup of your project folder. You can [add your own domain](/guides/custom-domain/)
 later and keep [publishing from Bob](https://xmit.co/docs?deploy=onclebob#publish).
+
+Curious how we use Eleventy for this site? See [how we publish xmit.dev](/guides/how-we-publish/).

@@ -2,6 +2,7 @@
 title: Deploying a Vite app with GitHub Actions
 date: 2026-12-21
 order: 7
+section: For developers
 description: Build and upload a Vite app on each push to main, then preview and launch the exact upload you reviewed.
 templateEngineOverride: md
 ---
@@ -83,4 +84,4 @@ git push
 
 Want each successful upload to go live immediately? Turn **Launch on upload** back on and click **Save settings**. Try another title change to check it.
 
-If a change goes wrong, find the previous launch under **Launches**. Note its upload number, switch to **Uploads**, preview that version and launch it again. Fix or revert the change in Git too, or the next deployment could bring it back.
+If a change goes wrong, [roll back to the previous launch](/guides/rollback/). Fix or revert the change in Git too, or the next deployment could bring it back.

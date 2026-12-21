@@ -2,6 +2,7 @@
 title: Your first website, entirely in the browser
 date: 2026-12-21
 order: 1
+section: Getting started
 description: Make a page on a free xmit address, add a picture, preview it privately and undo a change after launch.
 ---
 
@@ -70,6 +71,6 @@ Suppose the club votes to stick with **8 pm** after all.
 2. Switch to **Uploads** and click **Preview** beside that number. Check for the picture and **8 pm**.
 3. Click **Open files** on that row. In the editor, click **Launch** and reload the public page.
 
-That's a rollback. The editor now has the earlier version open, and the later upload is still in your history.
+That's a [rollback](/guides/rollback/). The editor now has the earlier version open, and the later upload is still in your history.
 
 You can now [take questions by email](/guides/contact-form/) or [add your own domain](/guides/custom-domain/) and keep the flyers.

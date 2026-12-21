@@ -2,6 +2,7 @@
 title: From an AI-generated ZIP to a live website
 date: 2026-12-21
 order: 2
+section: Getting started
 description: Get a complete static site from an AI assistant, try a sample ZIP, check a private preview and publish updates on xmit.
 ---
 
@@ -50,6 +51,8 @@ Keep a copy of the ZIP you launched. Give it to the assistant with your next req
 
 **Each ZIP replaces the entire site.** If the new ZIP only contains `index.html`, you'll lose the other page, the stylesheet and the picture from the new version. Include any changes you made in the browser editor, too. xmit checks the files and only transfers the content it needs.
 
+Check the preview carefully. For up to ten minutes after a launch, the public site can still serve missing files from a previous launch. The preview shows just the files in your ZIP.
+
 Click **Publish another ZIP**, or open [Admin](https://xmit.co/admin), choose the existing site and click **Upload a ZIP**. Check for **9 pm** in the preview and **8 pm** on the live site. Launch when you're ready.
 
-If you spot a mistake afterwards, open **Site settings**. Under **Publishing history**, choose **Uploads**, preview the earlier version and click **Launch** on its row.
+Need someone else's approval first? [Share a password-protected copy](/guides/client-preview/). If you spot a mistake after launch, you can [put the previous version back online](/guides/rollback/).

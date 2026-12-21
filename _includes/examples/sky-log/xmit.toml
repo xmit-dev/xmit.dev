@@ -1,0 +1,6 @@
+fallback = "index.html"
+
+[[headers]]
+on = '^/log\.v1\.js$'
+name = "cache-control"
+value = "public, max-age=31536000, immutable"

@@ -22,11 +22,12 @@ layout: layout.html
         from the <a href="https://xmit.co/docs?deploy=cli#publish">CLI</a>.
       </p>
       <p>
-        Preview changes privately, roll back a launch and check
-        <a href="/posts/analytics/">traffic</a>. Configure
+        <a href="/guides/client-preview/">Share a private draft</a>,
+        <a href="/guides/rollback/">roll back a launch</a> and
+        <a href="/guides/broken-links/">find broken links</a>. Configure
         <a href="https://xmit.co/docs#config">redirects and headers</a>,
         <a href="/guides/contact-form/">get form submissions by email</a> and sign in with
-        <a href="/posts/indieauth/">IndieAuth</a>.
+        <a href="/guides/indieauth/">IndieAuth</a>.
       </p>
     </li>
     <li>
@@ -149,14 +150,19 @@ layout: layout.html
     </li>
   </ul>
   <h2 id="guides">Guides</h2>
-  <ul>
-    {% assign guides = collections.guide | sort: "data.order" %}
-    {% for guide in guides %}
-    <li>
-      <a href="{{ guide.url }}">{{ guide.data.title }}</a>
-    </li>
+  <div class="guide-groups">
+    {% assign groups = collections.guide | sort: "data.order" | group_by: "data.section" %}
+    {% for group in groups %}
+    <section>
+      <h3>{{ group.name }}</h3>
+      <ul>
+        {% for guide in group.items %}
+        <li><a href="{{ guide.url }}">{{ guide.data.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
     {% endfor %}
-  </ul>
+  </div>
   <h2 id="posts">Posts</h2>
   <ul>
     {% for post in collections.post reversed %}

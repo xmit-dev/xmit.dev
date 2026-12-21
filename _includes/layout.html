@@ -205,6 +205,25 @@
         color: var(--accent);
         text-decoration-color: currentColor;
       }
+
+      .guide-groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+        gap: 1.5rem 2rem;
+        margin-top: 1.25rem;
+      }
+
+      .guide-groups h3 {
+        margin: 0 0 0.4rem;
+        font-size: 1.1rem;
+      }
+
+      .guide-groups a {
+        display: block;
+        padding: 0.35rem 0;
+        line-height: 1.45;
+        text-wrap: pretty;
+      }
       {% endif %}
 
       article {

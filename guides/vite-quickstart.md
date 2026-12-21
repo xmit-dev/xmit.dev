@@ -2,6 +2,7 @@
 title: Vite quick start
 date: 2026-12-21
 order: 6
+section: For developers
 description: Build a Vite app, publish dist/ to a free address with the xmit CLI and make client-side routes work on refresh.
 ---
 
@@ -55,5 +56,7 @@ fallback = "index.html"
 ```
 
 Rebuild, check that Vite copied the file to `dist/xmit.toml`, and upload again. Open `/events` directly. Your app now handles unmatched paths, including typos, so leave this out if you want xmit to serve a regular 404.
+
+For a working example, [download the sky log and test its routes and cache headers](/guides/spa-routing/).
 
 You can [automate the build and upload with GitHub Actions](/guides/end-to-end/) or [add your own domain](/guides/custom-domain/).

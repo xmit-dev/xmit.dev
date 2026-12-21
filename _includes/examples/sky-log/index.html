@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pine Hill sky log</title>
+    <style>
+      html {
+        background: #10182b;
+        color: #e1e6f4;
+        font: 1.15rem/1.6 system-ui, sans-serif;
+      }
+      body {
+        max-width: 32rem;
+        margin: clamp(2rem, 8vw, 6rem) auto;
+        padding: 0 1.25rem;
+      }
+      header {
+        border-bottom: 1px solid #394560;
+        padding-bottom: 1rem;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+      h1 {
+        font: normal clamp(2.4rem, 8vw, 4rem)/1.1 Georgia, serif;
+        letter-spacing: -0.035em;
+        color: #fff3d6;
+        outline: none;
+      }
+      a { color: #ffba86; text-underline-offset: 0.2em; }
+      a:hover, a:focus-visible { color: #fff3d6; }
+      svg { max-width: 100%; vertical-align: middle; }
+    </style>
+    <script defer src="/log.v1.js"></script>
+  </head>
+  <body>
+    <header>Pine Hill Stargazers</header>
+    <main>
+      <section id="home">
+        <h1 tabindex="-1">Sky log</h1>
+        <p>We pass a notebook down the line at the telescope. Here's the first sketch from our winter outings.</p>
+        <a href="/nights/orion">Orion in December →</a>
+      </section>
+      <section id="orion" hidden>
+        <h1 tabindex="-1">Orion in December</h1>
+        <svg viewBox="0 0 320 144" role="img" aria-label="Sketch of Orion with three bright stars in a row at his waist">
+          <g transform="translate(160 72) rotate(-17)" fill="#fff3d6">
+            <path d="M-36 -53 L-16 0 L-42 45 M36 -43 L16 0 L31 59 M-16 0 H16"
+              stroke="#657396" fill="none" stroke-dasharray="3 4"/>
+            <circle cx="-36" cy="-53" r="4" fill="#ffba86"/>
+            <circle cx="36" cy="-43" r="2.5"/>
+            <circle cx="-16" cy="0" r="3"/>
+            <circle r="3"/>
+            <circle cx="16" cy="0" r="3"/>
+            <circle cx="-42" cy="45" r="2.5"/>
+            <circle cx="31" cy="59" r="4"/>
+          </g>
+        </svg>
+        <p>We could see the three stars of the belt from the gate. By the time we got to the top of the hill, we could pick out the glow of the nebula just below them.</p>
+        <a href="/">← Sky log</a>
+      </section>
+      <section id="missing" hidden>
+        <h1 tabindex="-1">No entry here</h1>
+        <a href="/">← Sky log</a>
+      </section>
+      <noscript>Turn on JavaScript to read the sky log.</noscript>
+    </main>
+  </body>
+</html>
