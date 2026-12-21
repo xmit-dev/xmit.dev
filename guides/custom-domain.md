@@ -38,9 +38,9 @@ Open [Publish a site](https://xmit.co/admin/new), enter the new address and sele
 
 Go back to the site's tab. Under **Domains**, enter `sky.example.org` in **Hostname** and click **Map domain**. If you chose the root, enter `example.org` instead. Leave the free address in the list. There's nothing to upload or launch.
 
-Once xmit has issued the certificate, open your new address over HTTPS. For us that's `https://sky.example.org`. Check that you see the same page as at your free address. Try the `www` version too. You should land back on the address you mapped.
+Leave **Domains** open while xmit checks both names. The status updates automatically. When you see **Certificate recorded**, open your new address over HTTPS. For us that's `https://sky.example.org`. Check that you see the same page as at your free address. Try the `www` version too. You should land back on the address you mapped.
 
 ## If it doesn't work
 
 - **Can't map the domain?** Check the team in **Setup DNS** and compare the records with your provider's. DNS changes can take time to reach xmit. Try **Map domain** again once they've taken effect.
-- **Mapped, but HTTPS isn't working?** Refresh the site's settings and look under **Domains** for the certificate status. Check that both names point to xmit, including the `www` name. If issuance has paused, fix the problem shown there, then click **Resume certificate issuance**.
+- **Mapped, but HTTPS isn't working?** Look under **Domains** for the hostname that failed the check. Make sure both names point to xmit, including the `www` name. xmit retries automatically while DNS changes take effect. If issuance has paused, fix the problem shown there, then click **Resume certificate issuance**.
