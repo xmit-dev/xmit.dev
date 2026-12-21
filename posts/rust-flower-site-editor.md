@@ -23,4 +23,4 @@ The editor fetches just what you open. Clicking a folder loads its directory lis
 
 We also moved the records for our dynamic DNS service, [Let It Be Known](https://libk.org/), from object storage into Flower.
 
-The browser, [Oncle Bob](https://onclebob.com/), and the xmit CLI all publish to the same sites. You can keep deploying from CI and still open the editor when you spot a typo. [Choose a publishing method](https://xmit.co/docs)
+The browser, [Oncle Bob](https://onclebob.com/), and the xmit CLI all publish to the same sites. You can keep deploying from CI and still open the editor when you spot a typo. [Choose a publishing method](https://xmit.co/docs#publish)

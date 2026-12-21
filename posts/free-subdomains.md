@@ -8,7 +8,7 @@ I'd recommend owning your own domain, but the tradeoff is that resources will on
 Nothing lasts forever, but as long as we're here and not required to remove your content, using a free subdomain
 guarantees that it remains available.
 
-So jump into [our docs](https://xmit.co/docs), where you'll be directed to skip DNS setup, and deploy a subdomain
+So jump into [our docs](https://xmit.co/docs#dns), where you'll be directed to skip DNS setup, and deploy a subdomain
 of [xmit.dev](https://xmit.dev) if you like our brand, [madethis.site](https://madethis.site) for a personal site. If
 you're using a personal API key (rather than a team's), it'll require an extra argument on first deploy to specify which
 team the site should belong to. Otherwise, everything works exactly the same.
