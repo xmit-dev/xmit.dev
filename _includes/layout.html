@@ -3,10 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ctext%20x=%2216%22%20y=%2216%22%20text-anchor=%22middle%22%20dominant-baseline=%22middle%22%20font-size=%2232%22%3E🧑‍🚀%3C/text%3E%3C/svg%3E"
-    />
+    <link rel="icon" type="image/png" sizes="64x64" href="/img/icon-64.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="/img/icon-256.png" />
+    <link rel="apple-touch-icon" href="/img/icon-256.png" />
     <title>{{ title | default: "xmit dev team" }}</title>
     <link rel="alternate" type="application/json" href="/feed.json" />
     <meta name="description" content="{{ description | default: "xmit dev team's blog" | escape }}" />
@@ -128,6 +127,17 @@
       {% if page.url == "/" %}
       :root {
         --measure: 62rem;
+      }
+
+      h1 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4em;
+      }
+
+      h1 img {
+        image-rendering: pixelated;
       }
 
       .sites-heading {
@@ -334,7 +344,18 @@
   </head>
   <body>
     <header>
-      <h1>{{ title | default: "🧑‍🚀 xmit dev team" }}</h1>
+      <h1>
+        {% if page.url == "/" %}
+        <img
+          src="/img/icon-64.png"
+          srcset="/img/icon-256.png 4x"
+          width="64"
+          height="64"
+          alt=""
+        />
+        {% endif %}
+        {{ title | default: "xmit dev team" }}
+      </h1>
     </header>
     {{ content }}
     <footer>
